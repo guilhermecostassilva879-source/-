@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>???</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #a80b81, #000000);
+      margin: 0;
+      font-family: sans-serif;
+      gap: 30px;
+    }
+
+    /* ENVELOPE */
+    .envelope {
+      position: relative;
+      width: 300px;
+      height: 180px;
+      background: #f4c87c;
+      border-radius: 6px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 150px solid transparent;
+      border-right: 150px solid transparent;
+      border-top: 90px solid #f6d490;
+      transform-origin: top;
+      transition: transform 1s ease;
+      z-index: 3;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.3); }
+    }
+    .paper {
+      position: absolute;
+      bottom: 0;
+      left: 20px;
+      width: 260px;
+      height: 150px;
+      background: white;
+      border-radius: 4px;
+      transform: translateY(100%);
+      transition: transform 1s ease;
+      z-index: 1;
+      padding: 20px;
+      box-sizing: border-box;
+      overflow-y: auto;
+      color: #333;
+      font-size: 16px;
+    }
+    .open .flap { transform: rotateX(180deg); }
+    .open .paper { transform: translateY(0); }
+
+    /* PLAYER */
+    .player {
+      width: 320px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #533737 55%, #533737 45%);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+      padding: 10px;
+    }
+    .player h3 {
+      color: white;
+      margin: 0 0 10px;
+      text-align: center;
+    }
+    .tracklist {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .track {
+      background: rgba(255,255,255,0.1);
+      border-radius: 6px;
+      padding: 6px 10px;
+      cursor: pointer;
+      color: white;
+      transition: background 0.3s;
+    }
+    .track:hover { background: rgba(255,255,255,0.3); }
+
+    iframe {
+      border: none;
+      margin-top: 10px;
+      width: 100%;
+      height: 80px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Envelope -->
+  <div class="envelope" id="envelope">
+    <div class="flap"></div>
+    
+    <div class="paper" contenteditable="true" id="letter">Vim aqui por este site/carta para falar que eu gosto de você. Larissa, você é uma pessoa muito bonita, inteligente, legal e, se eu for citar cada qualidade, vai acabar o espaço e ainda vai faltar muito. Nisso, eu só queria compartilhar esse sentimento com você e, caso não sinta o mesmo, tudo bem. Espero que não acabe a amizade.</div>
+  </div>
+
+  <!-- Player com Spotify -->
+  <div class="player">
+    <h3>Músicas</h3>
+    <div class="tracklist">
+      <div class="track" data-id="24yhU1uQVX0u5Rvc0gProL">🎵 De Love - 1Kilo</div>
+      <div class="track" data-id="51ps6uorlcN8Q7jVJqIkuB">🎵 Envolvidão — Rael</div>
+      <div class="track" data-id="0gaZCBbtjEyTLhJrjnPbt5">🎵 Imprevisto - Yago Oproprio</div>
+    </div>
+    <iframe id="spotifyEmbed"
+      allow="encrypted-media"
+      src="https://open.spotify.com/embed/track/51ps6uorlcN8Q7jVJqIkuB">
+    </iframe>
+  </div>
+
+  <script>
+    const envelope = document.getElementById('envelope');
+    envelope.addEventListener('click', () => {
+      envelope.classList.toggle('open');
+    });
+
+    // Player Spotify
+    const embed = document.getElementById('spotifyEmbed');
+    document.querySelectorAll('.track').forEach(track => {
+      track.addEventListener('click', () => {
+        const trackId = track.getAttribute('data-id');
+        embed.src = "https://open.spotify.com/embed/track/" + trackId;
+      });
+    });
+  </script>
+
+</body>
+</html>
